@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js - Fundamentos</title>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- REACT -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- BABEL -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        // Simple onClick event
+        function Alert({children}) {
+            function handleAlertClick() {
+                alert('A alert message')
+            }
+
+            return (
+                <button
+                    type="button"
+                    onClick={handleAlertClick}
+                    className={`bg-purple-500 hover:bg-purple-600 rounded p-3 text-white cursor-pointer`}
+                >
+                    {children}
+                </button>
+            )
+        }
+
+        // Onclick event using message as a parameter
+        function AlertParam( {children, className, msg} ) {
+            function handleAlertClick(msg) {
+                alert(msg)
+            }
+
+            return (
+                <button
+                    type="button"
+                    onClick={() => handleAlertClick(msg)}
+                    className={`${className}`}
+                >
+                    {children}
+                </button>
+            )
+        }
+
+        // Onclick capturing event target
+        function AlertTarget({ children, divClassName, buttonClassName }) {
+            function handleAlertClick(event) {
+
+                let inputValue = event.target.previousSibling.value
+
+                if(inputValue) {
+                    alert(inputValue)
+                } else {
+                    alert('You typed nothing')
+                }
+            }
+
+            function handleInputChange(event) {
+                console.log(event.target.value)
+            }
+
+            return (
+                <div className={divClassName}>
+                    <input className="border-1 border-solid border-purple-500 rounded-md p-3 placeholder:text-purple-200" type="text" placeholder="Type something..." onChange={handleInputChange}/>
+                    <button
+                        type="button"
+                        onClick={handleAlertClick}
+                        className={buttonClassName}
+                    >
+                        {children}
+                    </button>
+                </div>
+            )
+        }
+
+        function App() {
+            return (
+                <main className="p-3 flex flex-col m-auto max-w-sm gap-5">
+                    <Alert>Show alert</Alert>
+                    
+                    <AlertParam
+                        msg='A message showed via parameter'
+                        className='p-3 rounded-md text-white hover:bg-purple-600 bg-purple-500 cursor-pointer'>
+                        Show alert by parameter
+                    </AlertParam>
+                    
+                    <AlertTarget
+                        divClassName="flex flex-col gap-2 mt-3"
+                        buttonClassName="bg-purple-500 hover:bg-purple-600 p-3 rounded-md text-white cursor-pointer"
+                    >
+                        Show alert by getting targeted value
+                    </AlertTarget>
+                </main>
+            )
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(
+            <App />
+        )
+
+    </script>
+</body>
+
+</html>
