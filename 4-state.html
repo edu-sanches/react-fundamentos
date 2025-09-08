@@ -23,15 +23,31 @@
     <script type="text/babel">
         function Counter() {
             const [counter, setCounter] = React.useState(0)
-
+            const btnStyles = "p-3 rounded-lg text-white bg-purple-500 hover:bg-purple-600 mt-4 block mx-auto cursor-pointer"
+            
             return (
                 <>
                     <p className="text-center">Contador: {counter}</p>
                     <button
-                        className="p-3 rounded-lg text-white bg-purple-500 hover:bg-purple-600 mt-4 block mx-auto cursor-pointer"
+                        className={btnStyles}
                         type="button"
                         onClick={() => setCounter(10)}
-                        >Atualizar contador
+                    >
+                        Atualizar contador
+                    </button>
+
+                    <button
+                        className={btnStyles}
+                        onClick={() => setCounter((prevValue) => prevValue + 1)}
+                    >
+                        Incrementar
+                    </button>
+
+                    <button
+                        className={btnStyles}
+                        onClick={() => setCounter((prevValue) => prevValue - 1)}    
+                    >
+                        Decrementar
                     </button>
                 </>
             )
